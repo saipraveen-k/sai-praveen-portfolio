@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-Content \"C:\\\\Users\\\\saipr\\\\Downloads\\\\sai-praveen-3d-portfolio\\\\sai-praveen-portfolio\\\\components\\\\projects\\\\ProjectsSection.tsx\")",
+      "Bash(node -e:*)",
+      "Bash(find:*)",
+      "Bash(del \"c:\\\\Users\\\\saipr\\\\Downloads\\\\sai-praveen-3d-portfolio\\\\sai-praveen-portfolio\\\\components\\\\portfolio.tsx\")",
+      "Bash(del \"c:\\\\Users\\\\saipr\\\\Downloads\\\\sai-praveen-3d-portfolio\\\\sai-praveen-portfolio\\\\components\\\\scene.tsx\")",
+      "Bash(cmd /c \"del c:\\\\Users\\\\saipr\\\\Downloads\\\\sai-praveen-3d-portfolio\\\\sai-praveen-portfolio\\\\components\\\\portfolio.tsx && del c:\\\\Users\\\\saipr\\\\Downloads\\\\sai-praveen-3d-portfolio\\\\sai-praveen-portfolio\\\\components\\\\scene.tsx && echo Files deleted\")",
+      "Bash(cmd /c \"del /f c:\\\\Users\\\\saipr\\\\Downloads\\\\sai-praveen-3d-portfolio\\\\sai-praveen-portfolio\\\\components\\\\portfolio.tsx 2>&1 && echo deleted_portfolio\")",
+      "Bash(cmd /c \"del /f c:\\\\Users\\\\saipr\\\\Downloads\\\\sai-praveen-3d-portfolio\\\\sai-praveen-portfolio\\\\components\\\\scene.tsx 2>&1 && echo deleted_scene\")",
+      "Bash(node_modules/.bin/tsc:*)",
+      "Bash(node_modules/.bin/next build)",
+      "Bash(tee:*)",
+      "Bash(node_modules/.bin/next lint:*)"
+    ]
+  }
+}
