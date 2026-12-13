@@ -3,3 +3,6 @@ node_modules
 out
 .env*
 .DS_Store
+
+# Local AI assistant settings
+.claude/
