@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Github, ArrowUpRight, Lock } from 'lucide-react'
 import { type Project } from '@/data/projects'
 import { CategoryBadge, StatusBadge } from '@/components/ui/Badge'
+import ProjectDemo from '@/components/projects/ProjectDemo'
 
 interface ProjectCardProps {
   project: Project
@@ -9,45 +10,59 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project, index }: ProjectCardProps) {
+  // Solid backing so badges stay legible over light or busy demo clips
+  const chip = project.demo ? 'bg-primary/90 backdrop-blur-sm' : ''
+
   return (
     <article className="group relative flex flex-col border border-ivory/[0.07] bg-secondary hover:border-ivory/[0.14] transition-colors duration-300">
       {/* Image area */}
       <div className="relative h-[200px] md:h-[220px] overflow-hidden bg-primary flex items-center justify-center border-b border-ivory/[0.07]">
-        {/* Grid texture */}
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(234,230,220,1) 1px, transparent 1px), linear-gradient(90deg, rgba(234,230,220,1) 1px, transparent 1px)',
-            backgroundSize: '32px 32px',
-          }}
-        />
+        {project.demo ? (
+          <>
+            {/* Demo clip */}
+            <div className="absolute inset-0 opacity-90 group-hover:opacity-100 transition-opacity duration-300">
+              <ProjectDemo src={project.demo} title={project.title} />
+            </div>
+          </>
+        ) : (
+          <>
+            {/* Grid texture */}
+            <div
+              className="absolute inset-0 opacity-[0.03]"
+              style={{
+                backgroundImage:
+                  'linear-gradient(rgba(234,230,220,1) 1px, transparent 1px), linear-gradient(90deg, rgba(234,230,220,1) 1px, transparent 1px)',
+                backgroundSize: '32px 32px',
+              }}
+            />
+            {/* Title display (large) */}
+            <span
+              className="relative font-serif text-ivory/[0.07] font-normal leading-none text-center px-4 select-none"
+              style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', letterSpacing: '-0.03em' }}
+              aria-hidden="true"
+            >
+              {project.title}
+            </span>
+          </>
+        )}
         {/* Project number */}
         <span
-          className="absolute top-4 left-4 font-mono text-2xs text-muted/40 tracking-widest"
+          className={`absolute top-4 left-4 font-mono text-2xs tracking-widest ${project.demo ? 'px-1.5 py-0.5 text-muted bg-primary/90 backdrop-blur-sm' : 'text-muted/40'}`}
           aria-hidden="true"
         >
           {project.id}
         </span>
         {/* Category badge */}
-        <div className="absolute top-4 right-4">
+        <div className={`absolute top-4 right-4 ${chip}`}>
           <CategoryBadge label={project.primaryCategory} />
         </div>
-        {/* Title display (large) */}
-        <span
-          className="relative font-serif text-ivory/[0.07] font-normal leading-none text-center px-4 select-none"
-          style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', letterSpacing: '-0.03em' }}
-          aria-hidden="true"
-        >
-          {project.title}
-        </span>
         {/* Status badge */}
-        <div className="absolute bottom-4 left-4">
+        <div className={`absolute bottom-4 left-4 ${chip}`}>
           <StatusBadge status={project.status} />
         </div>
         {/* Private indicator */}
         {project.isPrivate && (
-          <div className="absolute bottom-4 right-4 flex items-center gap-1.5 font-mono text-2xs text-muted/50 tracking-wider">
+          <div className={`absolute bottom-4 right-4 flex items-center gap-1.5 font-mono text-2xs text-muted/50 tracking-wider ${chip}`}>
             <Lock size={10} />
             Private
           </div>

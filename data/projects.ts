@@ -17,6 +17,8 @@ export interface Project {
   technologies: string[]
   features: string[]
   githubUrl?: string
+  /** Base path of a looping demo clip in /public (expects .mp4 and .jpg poster) */
+  demo?: string
   liveUrl?: string
   isPrivate?: boolean
   disclaimer?: string
@@ -29,6 +31,7 @@ export const projects: Project[] = [
   {
     id: '01',
     slug: 'medinsight-ai',
+    demo: '/projects/medinsight-ai',
     title: 'MedInsight AI',
     subtitle: 'AI-Powered Medical Report Analysis',
     description:
@@ -104,6 +107,7 @@ export const projects: Project[] = [
   {
     id: '03',
     slug: 'niyamdrishti',
+    demo: '/projects/niyamdrishti',
     title: 'NiyamDrishti',
     subtitle: 'AI Policy Intelligence for Students',
     description:
@@ -165,6 +169,7 @@ export const projects: Project[] = [
   {
     id: '05',
     slug: 'employee-promotion-evaluation',
+    demo: '/projects/employee-promotion-evaluation',
     title: 'Employee Promotion Evaluation',
     subtitle: 'ML Classification for HR Analytics',
     description:
@@ -263,6 +268,7 @@ export const projects: Project[] = [
   {
     id: '08',
     slug: 'customer-churn-prediction',
+    demo: '/projects/customer-churn-prediction',
     title: 'Customer Churn Prediction',
     subtitle: 'Data Science & Classification Pipeline',
     description:
@@ -296,6 +302,7 @@ export const projects: Project[] = [
   {
     id: '09',
     slug: 'watertrace-ai',
+    demo: '/projects/watertrace-ai',
     title: 'WaterTrace AI',
     subtitle: 'Water Infrastructure Intelligence Platform',
     description:
@@ -338,6 +345,7 @@ export const projects: Project[] = [
   {
     id: '10',
     slug: 'pharmarep-master',
+    demo: '/projects/pharmarep-master',
     title: 'PharmaRep Master',
     subtitle: 'Agentic Drug Repurposing Research System',
     description:
@@ -365,6 +373,7 @@ export const projects: Project[] = [
   {
     id: '11',
     slug: 'pharma-innovation-ai',
+    demo: '/projects/pharma-innovation-ai',
     title: 'Pharma Innovation AI',
     subtitle: 'Multi-Agent Pharmaceutical Intelligence',
     description:

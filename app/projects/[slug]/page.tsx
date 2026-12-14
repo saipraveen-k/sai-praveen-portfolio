@@ -5,6 +5,7 @@ import { Github, ArrowLeft, ArrowUpRight, Lock, AlertTriangle } from 'lucide-rea
 import { projects, getProjectBySlug } from '@/data/projects'
 import { CategoryBadge, StatusBadge } from '@/components/ui/Badge'
 import SectionLabel from '@/components/ui/SectionLabel'
+import ProjectDemo from '@/components/projects/ProjectDemo'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -111,6 +112,17 @@ export default async function ProjectDetailPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {/* Demo */}
+      {project.demo && (
+        <section className="border-b border-ivory/[0.07] py-10 md:py-14">
+          <div className="container-wide">
+            <div className="relative aspect-[16/10] w-full max-w-5xl mx-auto overflow-hidden border border-ivory/[0.07] bg-primary">
+              <ProjectDemo src={project.demo} title={project.title} fit="contain" />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Details */}
       <section className="section-padding">
