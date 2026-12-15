@@ -51,7 +51,7 @@ export default function ExperienceSection() {
               Experience
             </SectionLabel>
             <h2
-              className="font-serif font-normal text-ivory leading-tight"
+              className="font-serif font-semibold text-ivory leading-tight"
               style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', letterSpacing: '-0.02em' }}
             >
               Where I&apos;ve worked
@@ -59,7 +59,7 @@ export default function ExperienceSection() {
           </div>
           <Link
             href="/experience"
-            className="inline-flex items-center gap-2 font-mono text-2xs text-gold tracking-widest uppercase hover:gap-3 transition-all duration-200 self-start md:self-auto"
+            className="inline-flex items-center gap-2 font-mono text-2xs text-gold tracking-wide hover:gap-3 transition-all duration-200 self-start md:self-auto"
           >
             Full history
             <ArrowRight size={12} />

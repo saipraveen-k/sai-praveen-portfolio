@@ -37,7 +37,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         <div className="container-wide">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 font-mono text-2xs text-muted tracking-widest uppercase hover:text-ivory transition-colors duration-200"
+            className="inline-flex items-center gap-2 font-mono text-2xs text-muted tracking-wide hover:text-ivory transition-colors duration-200"
           >
             <ArrowLeft size={12} />
             All Projects
@@ -68,7 +68,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 {project.id}
               </span>
               <h1
-                className="font-serif font-normal text-ivory leading-tight mb-4"
+                className="font-serif font-semibold text-ivory leading-tight mb-4"
                 style={{
                   fontSize: 'clamp(2.2rem, 5vw, 4rem)',
                   letterSpacing: '-0.03em',
@@ -76,7 +76,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               >
                 {project.title}
               </h1>
-              <p className="font-mono text-xs text-gold tracking-widest uppercase mb-5">
+              <p className="font-mono text-xs text-gold tracking-wide mb-5">
                 {project.subtitle}
               </p>
               <p className="font-sans text-base md:text-lg text-muted leading-relaxed max-w-2xl">
@@ -91,7 +91,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between gap-3 px-5 py-3.5 border border-ivory/[0.12] text-ivory font-mono text-xs tracking-widest uppercase hover:border-ivory/30 transition-colors duration-200"
+                  className="inline-flex items-center justify-between gap-3 px-5 py-3.5 border border-ivory/[0.12] text-ivory font-mono text-xs tracking-wide hover:border-ivory/30 transition-colors duration-200"
                 >
                   <span className="flex items-center gap-2">
                     <Github size={14} />
@@ -131,7 +131,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             {/* Left: Long description + features */}
             <div className="space-y-10">
               <div>
-                <h2 className="font-serif text-xl text-ivory font-normal mb-5">
+                <h2 className="font-serif text-xl text-ivory font-semibold tracking-tight mb-5">
                   About this project
                 </h2>
                 <p className="font-sans text-base text-muted leading-relaxed">
@@ -142,7 +142,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               {/* Features */}
               {project.features.length > 0 && (
                 <div>
-                  <h2 className="font-serif text-xl text-ivory font-normal mb-5">
+                  <h2 className="font-serif text-xl text-ivory font-semibold tracking-tight mb-5">
                     Key features
                   </h2>
                   <ul className="space-y-3">
@@ -171,7 +171,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             <div className="space-y-8">
               {/* Technologies */}
               <div className="border border-ivory/[0.07] p-5">
-                <h3 className="font-mono text-xs text-gold tracking-widest uppercase mb-5 pb-4 border-b border-ivory/[0.07]">
+                <h3 className="font-mono text-xs text-gold tracking-wide mb-5 pb-4 border-b border-ivory/[0.07]">
                   Technologies
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -188,7 +188,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
               {/* Categories */}
               <div className="border border-ivory/[0.07] p-5">
-                <h3 className="font-mono text-xs text-gold tracking-widest uppercase mb-5 pb-4 border-b border-ivory/[0.07]">
+                <h3 className="font-mono text-xs text-gold tracking-wide mb-5 pb-4 border-b border-ivory/[0.07]">
                   Categories
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -201,7 +201,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               {/* Back link */}
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 font-mono text-2xs text-muted tracking-widest uppercase hover:text-ivory transition-colors duration-200"
+                className="inline-flex items-center gap-2 font-mono text-2xs text-muted tracking-wide hover:text-ivory transition-colors duration-200"
               >
                 <ArrowLeft size={12} />
                 All Projects

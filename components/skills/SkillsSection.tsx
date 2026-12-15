@@ -32,7 +32,7 @@ export default function SkillsSection() {
               Technical Skills
             </SectionLabel>
             <h2
-              className="font-serif font-normal text-ivory leading-tight"
+              className="font-serif font-semibold text-ivory leading-tight"
               style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', letterSpacing: '-0.02em' }}
             >
               Tools of the craft
@@ -47,6 +47,30 @@ export default function SkillsSection() {
           </div>
         </motion.div>
 
+        {/* Moving strip of every skill */}
+        <div className="relative -mx-6 md:-mx-12 lg:-mx-20 mb-14 space-y-3 overflow-hidden mask-fade-x" aria-hidden="true">
+          {[0, 1].map((row) => {
+            const names = skillCategories.flatMap((c) => c.skills.map((s) => s.name))
+            const items = row === 0 ? names : [...names].reverse()
+            return (
+              <div
+                key={row}
+                className="flex w-max animate-marquee gap-3 hover:[animation-play-state:paused]"
+                style={{ animationDirection: row === 0 ? 'normal' : 'reverse', animationDuration: row === 0 ? '55s' : '65s' }}
+              >
+                {[...items, ...items].map((name, i) => (
+                  <span
+                    key={i}
+                    className="whitespace-nowrap rounded-full border border-ivory/[0.08] bg-secondary/70 px-4 py-2 font-sans text-sm text-ivory/75"
+                  >
+                    <span className={i % 3 === 0 ? 'text-gradient font-medium' : ''}>{name}</span>
+                  </span>
+                ))}
+              </div>
+            )
+          })}
+        </div>
+
         {/* Categories grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {skillCategories.map((category, catIdx) => (
@@ -59,10 +83,10 @@ export default function SkillsSection() {
                 delay: 0.1 + catIdx * 0.07,
                 ease: 'easeOut',
               }}
-              className="border border-ivory/[0.07] p-5 md:p-6"
+              className="rounded-2xl border border-ivory/[0.08] bg-secondary/60 p-5 md:p-6 transition-colors duration-300 hover:border-gold/40"
             >
               {/* Category heading */}
-              <h3 className="font-mono text-xs text-gold tracking-widest uppercase mb-5 pb-4 border-b border-ivory/[0.07]">
+              <h3 className="font-sans text-sm font-medium text-ivory tracking-tight mb-5 pb-4 border-b border-ivory/[0.07]">
                 {category.title}
               </h3>
 
@@ -80,7 +104,7 @@ export default function SkillsSection() {
                         {skills.map((skill) => (
                           <span
                             key={skill.name}
-                            className="font-sans text-sm text-ivory/80 hover:text-ivory transition-colors duration-200 cursor-default"
+                            className="rounded-full border border-ivory/[0.08] bg-ivory/[0.03] px-3 py-1 font-sans text-sm text-ivory/80 transition-all duration-200 cursor-default hover:-translate-y-0.5 hover:border-signal/50 hover:text-ivory"
                           >
                             {skill.name}
                           </span>

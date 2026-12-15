@@ -46,7 +46,7 @@ export default function Footer() {
               <div className="w-8 h-8 border border-gold/50 flex items-center justify-center group-hover:border-gold transition-colors duration-300">
                 <span className="font-serif text-gold text-sm font-medium">S</span>
               </div>
-              <span className="font-mono text-xs tracking-widest uppercase text-muted group-hover:text-ivory transition-colors duration-300">
+              <span className="font-mono text-xs tracking-wide text-muted group-hover:text-ivory transition-colors duration-300">
                 Sai Praveen
               </span>
             </Link>

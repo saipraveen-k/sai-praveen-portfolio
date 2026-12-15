@@ -37,12 +37,12 @@ export default function AboutSection() {
           {/* Left: Heading */}
           <motion.div {...anim(0.1)} className="lg:sticky lg:top-28 lg:self-start">
             <h2
-              className="font-serif font-normal text-ivory leading-tight mb-6"
+              className="font-serif font-semibold text-ivory leading-tight mb-6"
               style={{ fontSize: 'clamp(2.2rem, 4vw, 3.5rem)', letterSpacing: '-0.02em' }}
             >
               Beyond
               <br />
-              <span className="italic text-gold/90">the code.</span>
+              <span className="text-gradient">the code.</span>
             </h2>
             <blockquote className="border-l-2 border-gold/40 pl-5 mt-8">
               <p className="font-serif italic text-muted text-base md:text-lg leading-relaxed">
@@ -101,7 +101,7 @@ export default function AboutSection() {
             <div className="pt-4">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 font-mono text-2xs text-gold tracking-widest uppercase hover:gap-3 transition-all duration-200"
+                className="inline-flex items-center gap-2 font-mono text-2xs text-gold tracking-wide hover:gap-3 transition-all duration-200"
               >
                 Read more about me
                 <ArrowRight size={12} />

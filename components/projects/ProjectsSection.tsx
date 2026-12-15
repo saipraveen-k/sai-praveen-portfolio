@@ -39,7 +39,7 @@ export default function ProjectsSection() {
               Selected Work
             </SectionLabel>
             <h2
-              className="font-serif font-normal text-ivory leading-tight"
+              className="font-serif font-semibold text-ivory leading-tight"
               style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', letterSpacing: '-0.02em' }}
             >
               Projects &amp; builds
@@ -47,7 +47,7 @@ export default function ProjectsSection() {
           </div>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 font-mono text-2xs text-gold tracking-widest uppercase hover:gap-3 transition-all duration-200 self-start md:self-auto"
+            className="inline-flex items-center gap-2 font-mono text-2xs text-gold tracking-wide hover:gap-3 transition-all duration-200 self-start md:self-auto"
           >
             All projects ({projects.length})
             <ArrowRight size={12} />
@@ -67,13 +67,21 @@ export default function ProjectsSection() {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`font-mono text-2xs tracking-wider uppercase px-3 py-1.5 border transition-colors duration-200 ${
+              aria-pressed={activeCategory === cat}
+              className={`relative rounded-full font-sans text-xs px-4 py-2 border transition-colors duration-200 ${
                 activeCategory === cat
-                  ? 'bg-gold/10 border-gold/50 text-gold'
+                  ? 'border-transparent text-primary'
                   : 'border-ivory/[0.1] text-muted hover:border-ivory/25 hover:text-ivory'
               }`}
             >
-              {cat}
+              {activeCategory === cat && (
+                <motion.span
+                  layoutId="project-filter"
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-gold-light to-signal"
+                  transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                />
+              )}
+              <span className="relative">{cat}</span>
             </button>
           ))}
         </motion.div>
@@ -88,6 +96,7 @@ export default function ProjectsSection() {
           {filtered.map((project, i) => (
             <motion.div
               key={project.id}
+              layout
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{
@@ -120,7 +129,7 @@ export default function ProjectsSection() {
           </span>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 font-mono text-2xs text-gold tracking-widest uppercase hover:gap-3 transition-all duration-200"
+            className="inline-flex items-center gap-2 font-mono text-2xs text-gold tracking-wide hover:gap-3 transition-all duration-200"
           >
             View all
             <ArrowRight size={12} />

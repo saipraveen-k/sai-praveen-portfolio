@@ -24,7 +24,7 @@ export default function Badge({ level, className = '' }: BadgeProps) {
   const config = levelConfig[level]
   return (
     <span
-      className={`font-mono text-2xs tracking-wider uppercase px-2 py-0.5 border ${config.classes} ${className}`}
+      className={`rounded-full font-mono text-2xs tracking-wide px-2.5 py-0.5 border ${config.classes} ${className}`}
     >
       {config.label}
     </span>
@@ -39,7 +39,7 @@ interface CategoryBadgeProps {
 export function CategoryBadge({ label, className = '' }: CategoryBadgeProps) {
   return (
     <span
-      className={`font-mono text-2xs tracking-wider uppercase px-2 py-0.5 border border-gold/30 text-gold bg-gold/5 ${className}`}
+      className={`rounded-full font-mono text-2xs tracking-wide px-2.5 py-0.5 border border-gold/30 text-gold bg-gold/5 ${className}`}
     >
       {label}
     </span>
@@ -61,7 +61,7 @@ export function StatusBadge({ status, className = '' }: StatusBadgeProps) {
   const config = statusConfig[status]
   return (
     <span
-      className={`font-mono text-2xs tracking-wider uppercase px-2 py-0.5 border ${config.classes} ${className}`}
+      className={`rounded-full font-mono text-2xs tracking-wide px-2.5 py-0.5 border ${config.classes} ${className}`}
     >
       {config.label}
     </span>

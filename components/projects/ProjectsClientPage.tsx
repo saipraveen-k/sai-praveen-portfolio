@@ -21,7 +21,7 @@ export default function ProjectsClientPage() {
         <div className="container-wide">
           <SectionLabel className="mb-10">Projects</SectionLabel>
           <h1
-            className="font-serif font-normal text-ivory leading-tight mb-5"
+            className="font-serif font-semibold text-ivory leading-tight mb-5"
             style={{
               fontSize: 'clamp(2.8rem, 5.5vw, 4.5rem)',
               letterSpacing: '-0.03em',
@@ -49,7 +49,7 @@ export default function ProjectsClientPage() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`font-mono text-2xs tracking-wider uppercase px-3 py-1.5 border transition-colors duration-200 ${
+                className={`rounded-full font-sans text-xs px-4 py-2 border transition-colors duration-200 ${
                   activeCategory === cat
                     ? 'bg-gold/10 border-gold/50 text-gold'
                     : 'border-ivory/[0.1] text-muted hover:border-ivory/25 hover:text-ivory'

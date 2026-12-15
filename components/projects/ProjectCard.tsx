@@ -1,3 +1,6 @@
+'use client'
+
+import { useRef } from 'react'
 import Link from 'next/link'
 import { Github, ArrowUpRight, Lock } from 'lucide-react'
 import { type Project } from '@/data/projects'
@@ -11,16 +14,39 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project, index }: ProjectCardProps) {
   // Solid backing so badges stay legible over light or busy demo clips
-  const chip = project.demo ? 'bg-primary/90 backdrop-blur-sm' : ''
+  const chip = project.demo ? 'bg-primary/90 backdrop-blur-sm rounded-full' : ''
+  const ref = useRef<HTMLElement>(null)
+
+  // Cursor-tracked border glow plus a slight 3D tilt (mouse only)
+  const onMove = (e: React.PointerEvent<HTMLElement>) => {
+    const el = ref.current
+    if (!el || e.pointerType !== 'mouse') return
+    const r = el.getBoundingClientRect()
+    const px = (e.clientX - r.left) / r.width
+    const py = (e.clientY - r.top) / r.height
+    el.style.setProperty('--x', `${px * 100}%`)
+    el.style.setProperty('--y', `${py * 100}%`)
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.style.transform = `perspective(900px) rotateX(${(0.5 - py) * 5}deg) rotateY(${(px - 0.5) * 6}deg) translateY(-4px)`
+    }
+  }
+  const onLeave = () => {
+    if (ref.current) ref.current.style.transform = ''
+  }
 
   return (
-    <article className="group relative flex flex-col border border-ivory/[0.07] bg-secondary hover:border-ivory/[0.14] transition-colors duration-300">
+    <article
+      ref={ref}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      className="spotlight group relative flex h-full flex-col rounded-2xl border border-ivory/[0.08] bg-secondary/80 backdrop-blur-sm transition-[transform,box-shadow] duration-300 ease-out will-change-transform hover:shadow-[0_24px_60px_-24px_rgba(118,99,240,0.55)]"
+    >
       {/* Image area */}
-      <div className="relative h-[200px] md:h-[220px] overflow-hidden bg-primary flex items-center justify-center border-b border-ivory/[0.07]">
+      <div className="relative h-[200px] md:h-[220px] overflow-hidden rounded-t-2xl bg-primary flex items-center justify-center border-b border-ivory/[0.07]">
         {project.demo ? (
           <>
             {/* Demo clip */}
-            <div className="absolute inset-0 opacity-90 group-hover:opacity-100 transition-opacity duration-300">
+            <div className="absolute inset-0 opacity-90 transition-[opacity,transform] duration-700 ease-out group-hover:opacity-100 group-hover:scale-[1.04]">
               <ProjectDemo src={project.demo} title={project.title} />
             </div>
           </>
@@ -70,10 +96,10 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       </div>
 
       {/* Content */}
-      <div className="flex flex-col flex-1 p-5 md:p-6">
+      <div className="relative z-[3] flex flex-col flex-1 p-5 md:p-6">
         {/* Title + subtitle */}
         <div className="mb-3">
-          <h3 className="font-serif text-xl text-ivory font-normal leading-tight mb-1">
+          <h3 className="font-serif text-xl text-ivory font-semibold tracking-tight leading-tight mb-1">
             {project.title}
           </h3>
           <p className="font-mono text-2xs text-gold/70 tracking-wider">
@@ -91,7 +117,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           {project.technologies.slice(0, 5).map((tech) => (
             <span
               key={tech}
-              className="font-mono text-2xs text-muted/60 tracking-wider px-2 py-0.5 border border-ivory/[0.07]"
+              className="font-mono text-2xs text-muted/60 tracking-wider px-2 py-0.5 rounded-full border border-ivory/[0.08] bg-ivory/[0.02]"
             >
               {tech}
             </span>
@@ -107,7 +133,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         <div className="flex items-center justify-between pt-4 border-t border-ivory/[0.07]">
           <Link
             href={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-2 font-mono text-2xs text-gold tracking-widest uppercase hover:gap-3 transition-all duration-200"
+            className="inline-flex items-center gap-2 font-mono text-2xs text-gold tracking-wide hover:gap-3 transition-all duration-200"
             aria-label={`View details for ${project.title}`}
           >
             View Details

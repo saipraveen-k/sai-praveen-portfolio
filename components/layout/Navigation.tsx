@@ -62,33 +62,36 @@ export default function Navigation() {
             className="flex items-center gap-3 group"
             aria-label="Sai Praveen Korubilli — Home"
           >
-            <div className="w-8 h-8 border border-gold/50 flex items-center justify-center group-hover:border-gold transition-colors duration-300">
-              <span
-                className="font-serif text-gold text-sm font-medium"
-                aria-hidden="true"
-              >
-                S
-              </span>
+            <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-gold to-signal p-[1.5px] transition-transform duration-300 group-hover:rotate-6">
+              <div className="flex h-full w-full items-center justify-center rounded-[10px] bg-primary">
+                <span className="font-sans text-sm font-semibold text-gradient" aria-hidden="true">
+                  SP
+                </span>
+              </div>
             </div>
-            <span className="font-mono text-xs tracking-widest uppercase text-muted group-hover:text-ivory transition-colors duration-300">
+            <span className="font-sans text-sm font-medium tracking-tight text-ivory/80 group-hover:text-ivory transition-colors duration-300">
               Sai Praveen
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <ul className="hidden md:flex items-center gap-8" role="list">
+          <ul className="hidden md:flex items-center gap-1 rounded-full border border-ivory/[0.08] bg-secondary/60 p-1 backdrop-blur-md" role="list">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`font-mono text-[0.65rem] tracking-widest uppercase transition-colors duration-200 relative group ${
+                  className={`relative block rounded-full px-4 py-1.5 font-sans text-[0.8rem] transition-colors duration-200 ${
                     isActive(link.href) ? 'text-ivory' : 'text-muted hover:text-ivory'
                   }`}
                 >
-                  {link.label}
                   {isActive(link.href) && (
-                    <span className="absolute -bottom-1 left-0 right-0 h-px bg-gold" />
+                    <motion.span
+                      layoutId="nav-active"
+                      className="absolute inset-0 rounded-full bg-ivory/[0.08] ring-1 ring-inset ring-gold/40"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
                   )}
+                  <span className="relative">{link.label}</span>
                 </Link>
               </li>
             ))}
@@ -127,15 +130,13 @@ export default function Navigation() {
                   <Link
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className={`block py-4 border-b border-ivory/[0.06] font-serif text-2xl transition-colors duration-200 ${
+                    className={`block py-4 border-b border-ivory/[0.06] font-sans text-3xl font-semibold tracking-tight transition-colors duration-200 ${
                       isActive(link.href) ? 'text-ivory' : 'text-muted hover:text-ivory'
                     }`}
                   >
                     {link.label}
                     {isActive(link.href) && (
-                      <span className="ml-3 font-mono text-xs text-gold align-middle">
-                        ·
-                      </span>
+                      <span className="ml-3 inline-block h-2 w-2 rounded-full bg-signal align-middle" />
                     )}
                   </Link>
                 </motion.div>

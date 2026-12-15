@@ -60,7 +60,7 @@ export default function ContactSection() {
             Contact
           </SectionLabel>
           <h2
-            className="font-serif font-normal text-ivory leading-tight max-w-2xl"
+            className="font-serif font-semibold text-ivory leading-tight max-w-2xl"
             style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)', letterSpacing: '-0.02em' }}
           >
             Have an interesting problem to solve?
@@ -87,7 +87,7 @@ export default function ContactSection() {
                 </p>
                 <button
                   onClick={() => setFormState('idle')}
-                  className="font-mono text-2xs text-gold tracking-widest uppercase hover:text-ivory transition-colors duration-200 mt-2"
+                  className="font-mono text-2xs text-gold tracking-wide hover:text-ivory transition-colors duration-200 mt-2"
                 >
                   Send another message
                 </button>
@@ -98,7 +98,7 @@ export default function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block font-mono text-2xs text-muted tracking-wider uppercase mb-2"
+                      className="block font-mono text-2xs text-muted tracking-wide mb-2"
                     >
                       Name
                     </label>
@@ -116,7 +116,7 @@ export default function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block font-mono text-2xs text-muted tracking-wider uppercase mb-2"
+                      className="block font-mono text-2xs text-muted tracking-wide mb-2"
                     >
                       Email
                     </label>
@@ -135,7 +135,7 @@ export default function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block font-mono text-2xs text-muted tracking-wider uppercase mb-2"
+                    className="block font-mono text-2xs text-muted tracking-wide mb-2"
                   >
                     Message
                   </label>

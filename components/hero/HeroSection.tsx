@@ -1,213 +1,263 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { Github, Linkedin, MapPin, ArrowRight, ExternalLink } from 'lucide-react'
 import { profile } from '@/data/profile'
+import { projects } from '@/data/projects'
+import { achievements } from '@/data/achievements'
+import { experiences } from '@/data/experience'
+import NeuralField from '@/components/fx/NeuralField'
+import Magnetic from '@/components/fx/Magnetic'
+import CountUp from '@/components/fx/CountUp'
 
-const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, ease: 'easeOut' as const, delay },
-})
+const EASE = [0.16, 1, 0.3, 1] as const
+
+const headline: { text: string; accent?: boolean }[][] = [
+  [{ text: 'Building' }, { text: 'intelligent', accent: true }],
+  [{ text: 'systems.' }, { text: 'Creating' }],
+  [{ text: 'digital' }, { text: 'experiences.' }],
+]
+
+const stats = [
+  { value: projects.length, suffix: '+', label: 'Projects built' },
+  { value: achievements.length, suffix: '', label: 'Awards and wins' },
+  { value: experiences.length, suffix: '', label: 'Roles and internships' },
+]
 
 export default function HeroSection() {
+  const ref = useRef<HTMLElement>(null)
+  const reduce = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const photoY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90])
+  const fieldOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
+
+  let wordIndex = 0
+
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center pt-[72px] overflow-hidden"
+      ref={ref}
+      className="relative min-h-[100svh] flex items-center pt-[72px] overflow-hidden"
       aria-label="Introduction"
     >
-      {/* Background grid */}
+      {/* Live network field */}
+      <motion.div className="absolute inset-0" style={{ opacity: fieldOpacity }}>
+        <NeuralField />
+      </motion.div>
+
+      {/* Colour wash behind the portrait */}
       <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(234,230,220,1) 1px, transparent 1px), linear-gradient(90deg, rgba(234,230,220,1) 1px, transparent 1px)',
-          backgroundSize: '80px 80px',
-          maskImage:
-            'linear-gradient(to bottom, transparent, black 20%, black 70%, transparent)',
-        }}
+        aria-hidden="true"
+        className="absolute -right-40 top-1/4 h-[640px] w-[640px] rounded-full blur-3xl opacity-40 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(118,99,240,0.55), rgba(79,216,242,0.15) 45%, transparent 70%)' }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-primary to-transparent pointer-events-none"
       />
 
-      {/* Subtle warm radial glow */}
-      <div
-        className="absolute top-1/4 right-0 w-[600px] h-[600px] rounded-full pointer-events-none opacity-[0.04]"
-        style={{
-          background: 'radial-gradient(circle, rgba(197,164,110,1), transparent 70%)',
-        }}
-      />
-
-      <div className="container-wide relative z-10 py-20 md:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-16 lg:gap-20 items-center">
-          {/* Left: Copy */}
-          <div>
-            {/* Eyebrow */}
+      <div className="container-wide relative z-10 py-16 md:py-24 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] gap-12 lg:gap-14 items-center">
+          {/* Copy */}
+          <div className="order-2 lg:order-1">
             <motion.div
-              {...fadeUp(0)}
-              className="flex items-center gap-3 mb-8"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: EASE }}
+              className="inline-flex items-center gap-2.5 rounded-full border border-ivory/10 bg-secondary/70 backdrop-blur-md px-3.5 py-1.5 mb-8"
             >
-              <span className="inline-block w-8 h-px bg-gold opacity-60" />
-              <span className="label-text">{profile.eyebrow}</span>
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
+              </span>
+              <span className="font-sans text-xs text-ivory/80">
+                {profile.title}
+              </span>
             </motion.div>
 
-            {/* Main headline */}
-            <motion.h1
-              {...fadeUp(0.1)}
-              className="font-serif font-normal text-ivory leading-[1.05] mb-7"
-              style={{
-                fontSize: 'clamp(2.8rem, 6.5vw, 5.5rem)',
-                letterSpacing: '-0.03em',
-              }}
+            <h1
+              className="hero-title font-sans font-semibold text-ivory leading-[1.02] mb-7"
+              style={{ letterSpacing: '-0.045em' }}
             >
-              Building
-              <br />
-              <span className="italic text-gold/90">intelligent</span> systems.
-              <br />
-              Creating digital
-              <br />
-              experiences.
-            </motion.h1>
+              {headline.map((line, li) => (
+                <span key={li} className="block whitespace-nowrap">
+                  {line.map((word) => {
+                    const i = wordIndex++
+                    return (
+                      <span key={word.text} className="inline-block overflow-hidden align-bottom pb-[0.08em] mr-[0.22em]">
+                        <motion.span
+                          className={`inline-block ${word.accent ? 'text-gradient' : ''}`}
+                          initial={{ y: '110%', opacity: 0, filter: 'blur(8px)' }}
+                          animate={{ y: '0%', opacity: 1, filter: 'blur(0px)' }}
+                          transition={{ duration: 0.9, ease: EASE, delay: 0.15 + i * 0.08 }}
+                        >
+                          {word.text}
+                        </motion.span>
+                      </span>
+                    )
+                  })}
+                </span>
+              ))}
+            </h1>
 
-            {/* Supporting paragraph */}
             <motion.p
-              {...fadeUp(0.2)}
-              className="font-sans text-base md:text-lg text-muted leading-relaxed max-w-lg mb-10"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: EASE, delay: 0.7 }}
+              className="font-sans text-base md:text-lg text-muted leading-relaxed max-w-[34rem] mb-10"
             >
-              {profile.heroParagraph}
+              Hi, I&apos;m {profile.name}. {profile.heroParagraph}
             </motion.p>
 
-            {/* CTAs */}
             <motion.div
-              {...fadeUp(0.3)}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: EASE, delay: 0.82 }}
               className="flex flex-wrap items-center gap-4 mb-12"
             >
-              <Link
-                href="/projects"
-                className="inline-flex items-center gap-3 px-6 py-3.5 bg-ivory text-primary font-sans text-sm font-medium hover:bg-gold transition-colors duration-200 group"
-              >
-                Explore Projects
-                <ArrowRight
-                  size={15}
-                  className="group-hover:translate-x-1 transition-transform duration-200"
-                />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-3 px-6 py-3.5 border border-ivory/20 text-ivory font-sans text-sm hover:border-ivory/50 transition-colors duration-200"
-              >
-                Get in Touch
-              </Link>
+              <Magnetic>
+                <Link
+                  href="/projects"
+                  className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-ivory px-6 py-3.5 font-sans text-sm font-medium text-primary transition-shadow duration-300 hover:shadow-[0_0_40px_-6px_rgba(156,140,255,0.8)]"
+                >
+                  <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/70 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                  <span className="relative">See my projects</span>
+                  <ArrowRight size={15} className="relative transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </Magnetic>
+              <Magnetic>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-ivory/15 bg-secondary/60 backdrop-blur-md px-6 py-3.5 font-sans text-sm text-ivory transition-colors duration-300 hover:border-gold/60"
+                >
+                  Get in touch
+                </Link>
+              </Magnetic>
             </motion.div>
 
-            {/* Location + Socials */}
-            <motion.div
-              {...fadeUp(0.4)}
-              className="flex flex-wrap items-center gap-5"
+            {/* Stats */}
+            <motion.dl
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 1 }}
+              className="grid grid-cols-3 gap-4 max-w-md mb-10"
             >
-              <span className="flex items-center gap-2 font-mono text-2xs text-muted tracking-wider">
-                <MapPin size={12} className="text-gold/70" />
+              {stats.map((s) => (
+                <div key={s.label}>
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd className="font-sans font-semibold text-3xl md:text-4xl text-ivory tracking-tight">
+                    <CountUp to={s.value} suffix={s.suffix} />
+                  </dd>
+                  <p aria-hidden="true" className="font-sans text-xs text-muted mt-1">
+                    {s.label}
+                  </p>
+                </div>
+              ))}
+            </motion.dl>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 1.1 }}
+              className="flex flex-wrap items-center gap-x-5 gap-y-3"
+            >
+              <span className="flex items-center gap-2 font-sans text-xs text-muted">
+                <MapPin size={13} className="text-signal" />
                 {profile.location}
               </span>
-              <span className="hidden sm:block w-px h-3 bg-ivory/15" />
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 font-mono text-2xs text-muted tracking-wider hover:text-ivory transition-colors duration-200"
-                aria-label="GitHub profile"
-              >
-                <Github size={13} />
-                GitHub
-              </a>
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 font-mono text-2xs text-muted tracking-wider hover:text-ivory transition-colors duration-200"
-                aria-label="LinkedIn profile"
-              >
-                <Linkedin size={13} />
-                LinkedIn
-              </a>
-              <a
-                href={profile.unstop}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 font-mono text-2xs text-muted tracking-wider hover:text-ivory transition-colors duration-200"
-                aria-label="Unstop profile"
-              >
-                <ExternalLink size={13} />
-                Unstop
-              </a>
+              {[
+                { href: profile.github, label: 'GitHub', Icon: Github },
+                { href: profile.linkedin, label: 'LinkedIn', Icon: Linkedin },
+                { href: profile.unstop, label: 'Unstop', Icon: ExternalLink },
+              ].map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-2 font-sans text-xs text-muted hover:text-ivory transition-colors duration-200"
+                  aria-label={`${label} profile`}
+                >
+                  <Icon size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
+                  {label}
+                </a>
+              ))}
             </motion.div>
           </div>
 
-          {/* Right: Profile image placeholder */}
+          {/* Portrait */}
           <motion.div
-            {...fadeUp(0.25)}
-            className="hidden lg:flex items-center justify-center"
+            style={{ y: photoY }}
+            className="order-1 lg:order-2 flex justify-center lg:justify-end"
           >
-            <div className="relative w-full max-w-[380px] aspect-[3/4]">
-              {/* Outer decorative border */}
-              <div className="absolute inset-0 border border-gold/20" />
-              {/* Offset accent line */}
-              <div className="absolute top-4 right-4 bottom-[-4px] left-[-4px] border border-ivory/[0.06]" />
-
-              {/* Main frame */}
-              <div className="absolute inset-[12px] bg-secondary flex flex-col items-center justify-center gap-4 overflow-hidden">
-                {/* Grid texture */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, clipPath: 'inset(100% 0% 0% 0% round 28px)' }}
+              animate={{ opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0% round 28px)' }}
+              transition={{ duration: 1.2, ease: EASE, delay: 0.2 }}
+              className="relative w-[220px] sm:w-[280px] lg:w-full lg:max-w-[400px] aspect-[4/5]"
+            >
+              {/* Rotating ring of light around the frame */}
+              <div className="absolute -inset-[2px] rounded-[30px] overflow-hidden" aria-hidden="true">
                 <div
-                  className="absolute inset-0 opacity-[0.04]"
+                  className="absolute left-1/2 top-1/2 h-[180%] w-[180%] -translate-x-1/2 -translate-y-1/2 animate-spin-slow"
                   style={{
-                    backgroundImage:
-                      'linear-gradient(rgba(234,230,220,1) 1px, transparent 1px), linear-gradient(90deg, rgba(234,230,220,1) 1px, transparent 1px)',
-                    backgroundSize: '24px 24px',
+                    background:
+                      'conic-gradient(from 0deg, transparent 0deg, #9C8CFF 60deg, #4FD8F2 120deg, transparent 180deg, transparent 360deg)',
                   }}
                 />
-                {/* SVG silhouette placeholder */}
-                <svg
-                  width="80"
-                  height="80"
-                  viewBox="0 0 80 80"
-                  fill="none"
-                  className="relative z-10 opacity-20"
-                  aria-hidden="true"
-                >
-                  <circle cx="40" cy="28" r="16" fill="#C5A46E" />
-                  <ellipse cx="40" cy="68" rx="28" ry="20" fill="#C5A46E" />
-                </svg>
-                <span className="relative z-10 font-mono text-2xs text-gold/40 tracking-widest uppercase text-center">
-                  Portrait
-                  <br />
-                  Coming Soon
-                </span>
               </div>
-
-              {/* Corner decorations */}
-              <div className="absolute top-0 left-0 w-5 h-5 border-t border-l border-gold/50" />
-              <div className="absolute top-0 right-0 w-5 h-5 border-t border-r border-gold/50" />
-              <div className="absolute bottom-0 left-0 w-5 h-5 border-b border-l border-gold/50" />
-              <div className="absolute bottom-0 right-0 w-5 h-5 border-b border-r border-gold/50" />
-            </div>
+              <div className="relative h-full w-full overflow-hidden rounded-[28px] bg-secondary">
+                <Image
+                  src="/images/profile.jpg"
+                  alt={`Portrait of ${profile.name}`}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 400px, 280px"
+                  className="object-cover object-[50%_25%]"
+                />
+                {/* Scan line that sweeps once as the photo reveals */}
+                {!reduce && (
+                  <motion.div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 h-24 bg-gradient-to-b from-transparent via-signal/25 to-transparent"
+                    initial={{ top: '-20%' }}
+                    animate={{ top: '110%' }}
+                    transition={{ duration: 1.6, ease: 'easeInOut', delay: 1.1 }}
+                  />
+                )}
+                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-primary/80 to-transparent" />
+                <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 flex items-center justify-between rounded-xl sm:rounded-2xl border border-ivory/10 bg-primary/60 backdrop-blur-md px-3 py-2 sm:px-4 sm:py-3">
+                  <div>
+                    <p className="font-sans text-sm font-medium text-ivory">{profile.shortName}</p>
+                    <p className="hidden sm:block font-sans text-xs text-muted">B.Tech AI &amp; ML, Aditya University</p>
+                  </div>
+                  <span className="h-2 w-2 rounded-full bg-signal shadow-[0_0_12px_2px_rgba(79,216,242,0.8)]" />
+                </div>
+              </div>
+            </motion.div>
           </motion.div>
         </div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          {...fadeUp(0.6)}
-          className="absolute bottom-8 left-6 md:left-20 lg:left-20 flex items-center gap-3"
-          aria-hidden="true"
-        >
-          <div className="flex flex-col gap-[3px]">
-            <div className="w-[1px] h-6 bg-gradient-to-b from-transparent to-muted/40 mx-auto" />
-            <div className="w-[1px] h-3 bg-muted/20 mx-auto" />
-          </div>
-          <span className="font-mono text-2xs text-muted/40 tracking-widest uppercase">
-            Scroll
-          </span>
-        </motion.div>
       </div>
+
+      {/* Scroll cue */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.6 }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2"
+        aria-hidden="true"
+      >
+        <div className="h-9 w-5 rounded-full border border-ivory/20 flex justify-center pt-1.5">
+          <motion.div
+            className="h-1.5 w-1 rounded-full bg-ivory/60"
+            animate={reduce ? {} : { y: [0, 10, 0], opacity: [1, 0.2, 1] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </div>
+      </motion.div>
     </section>
   )
 }

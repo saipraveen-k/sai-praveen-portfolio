@@ -28,7 +28,7 @@ export default function EducationSection() {
             Education
           </SectionLabel>
           <h2
-            className="font-serif font-normal text-ivory leading-tight"
+            className="font-serif font-semibold text-ivory leading-tight"
             style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', letterSpacing: '-0.02em' }}
           >
             Academic background
@@ -50,7 +50,7 @@ export default function EducationSection() {
                   <GraduationCap size={16} className="text-gold" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-xl text-ivory font-normal">
+                  <h3 className="font-serif text-xl text-ivory font-semibold tracking-tight">
                     {primaryDegree.institution}
                   </h3>
                   <p className="font-mono text-2xs text-muted tracking-wider">
@@ -60,7 +60,7 @@ export default function EducationSection() {
               </div>
 
               {/* Degree details */}
-              <p className="font-mono text-xs text-gold tracking-widest uppercase mb-2">
+              <p className="font-mono text-xs text-gold tracking-wide mb-2">
                 {primaryDegree.degree} · {primaryDegree.field}
               </p>
               <p className="font-sans text-base text-muted leading-relaxed mb-6">
@@ -83,20 +83,20 @@ export default function EducationSection() {
             {/* Stats */}
             <div className="flex md:flex-col gap-6 md:gap-8 md:text-right">
               <div>
-                <p className="font-mono text-2xs text-muted/50 tracking-wider uppercase mb-1">
+                <p className="font-mono text-2xs text-muted/50 tracking-wide mb-1">
                   Duration
                 </p>
                 <p className="font-serif text-lg text-ivory">{primaryDegree.duration}</p>
               </div>
               <div>
-                <p className="font-mono text-2xs text-muted/50 tracking-wider uppercase mb-1">
+                <p className="font-mono text-2xs text-muted/50 tracking-wide mb-1">
                   Current Year
                 </p>
                 <p className="font-serif text-lg text-ivory">{primaryDegree.currentYear}</p>
               </div>
               {primaryDegree.cgpa && (
                 <div>
-                  <p className="font-mono text-2xs text-muted/50 tracking-wider uppercase mb-1">
+                  <p className="font-mono text-2xs text-muted/50 tracking-wide mb-1">
                     CGPA
                   </p>
                   <p className="font-serif text-lg text-ivory">{primaryDegree.cgpa}</p>
@@ -126,7 +126,7 @@ export default function EducationSection() {
                   <Icon size={14} className="text-gold/60" />
                 </div>
                 <div>
-                  <p className="font-mono text-2xs text-gold tracking-widest uppercase mb-1">
+                  <p className="font-mono text-2xs text-gold tracking-wide mb-1">
                     Additional Program
                   </p>
                   <h4 className="font-serif text-base text-ivory font-normal">

@@ -36,7 +36,7 @@ export default function AchievementsPage() {
         <div className="container-wide">
           <SectionLabel className="mb-10">Recognition</SectionLabel>
           <h1
-            className="font-serif font-normal text-ivory leading-tight mb-5"
+            className="font-serif font-semibold text-ivory leading-tight mb-5"
             style={{
               fontSize: 'clamp(2.8rem, 5.5vw, 4.5rem)',
               letterSpacing: '-0.03em',
@@ -52,7 +52,7 @@ export default function AchievementsPage() {
             href={profile.unstop}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-2xs text-gold tracking-widest uppercase mt-6 hover:gap-3 transition-all duration-200"
+            className="inline-flex items-center gap-2 font-mono text-2xs text-gold tracking-wide mt-6 hover:gap-3 transition-all duration-200"
           >
             View full profile on Unstop
             <ExternalLink size={12} />
@@ -64,7 +64,7 @@ export default function AchievementsPage() {
       <section className="section-padding border-b border-ivory/[0.07]">
         <div className="container-wide">
           <h2
-            className="font-serif font-normal text-ivory leading-tight mb-10"
+            className="font-serif font-semibold text-ivory leading-tight mb-10"
             style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', letterSpacing: '-0.02em' }}
           >
             Competitions &amp; hackathons
@@ -93,7 +93,7 @@ export default function AchievementsPage() {
                   </div>
 
                   {/* Rank */}
-                  <p className="font-mono text-xs text-gold tracking-widest uppercase mb-2">
+                  <p className="font-mono text-xs text-gold tracking-wide mb-2">
                     {achievement.rank}
                   </p>
 
@@ -140,7 +140,7 @@ export default function AchievementsPage() {
         <section className="section-padding">
           <div className="container-wide">
             <h2
-              className="font-serif font-normal text-ivory leading-tight mb-10"
+              className="font-serif font-semibold text-ivory leading-tight mb-10"
               style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', letterSpacing: '-0.02em' }}
             >
               Training &amp; showcases
@@ -165,7 +165,7 @@ export default function AchievementsPage() {
                           {achievement.year}
                         </span>
                       </div>
-                      <p className="font-mono text-2xs text-gold/70 tracking-widest uppercase mb-2">
+                      <p className="font-mono text-2xs text-gold/70 tracking-wide mb-2">
                         {achievement.rank}
                       </p>
                       <p className="font-sans text-sm text-muted leading-relaxed">

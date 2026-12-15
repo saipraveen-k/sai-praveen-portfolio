@@ -20,7 +20,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-14 items-start">
             <div>
               <h1
-                className="font-serif font-normal text-ivory leading-tight mb-6"
+                className="font-serif font-semibold text-ivory leading-tight mb-6"
                 style={{
                   fontSize: 'clamp(2.8rem, 5.5vw, 4.5rem)',
                   letterSpacing: '-0.03em',
@@ -28,7 +28,7 @@ export default function AboutPage() {
               >
                 Beyond
                 <br />
-                <span className="italic text-gold/90">the code.</span>
+                <span className="text-gradient">the code.</span>
               </h1>
               <p className="font-sans text-base md:text-lg text-muted leading-relaxed max-w-xl">
                 I&apos;m Sai Praveen Korubilli — an AI/ML Engineer and Full Stack Developer
@@ -82,7 +82,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-14">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <h2
-                className="font-serif font-normal text-ivory leading-tight"
+                className="font-serif font-semibold text-ivory leading-tight"
                 style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)', letterSpacing: '-0.02em' }}
               >
                 Who I am
@@ -130,7 +130,7 @@ export default function AboutPage() {
       <section className="section-padding border-b border-ivory/[0.07] bg-secondary">
         <div className="container-wide">
           <h2
-            className="font-serif font-normal text-ivory leading-tight mb-10"
+            className="font-serif font-semibold text-ivory leading-tight mb-10"
             style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)', letterSpacing: '-0.02em' }}
           >
             What I focus on
@@ -163,7 +163,7 @@ export default function AboutPage() {
               },
             ].map((area) => (
               <div key={area.title} className="border border-ivory/[0.07] p-6">
-                <h3 className="font-mono text-xs text-gold tracking-widest uppercase mb-3">
+                <h3 className="font-mono text-xs text-gold tracking-wide mb-3">
                   {area.title}
                 </h3>
                 <p className="font-sans text-sm text-muted leading-relaxed">{area.desc}</p>
@@ -177,7 +177,7 @@ export default function AboutPage() {
       <section className="section-padding">
         <div className="container-wide">
           <h2
-            className="font-serif font-normal text-ivory leading-tight mb-8"
+            className="font-serif font-semibold text-ivory leading-tight mb-8"
             style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)', letterSpacing: '-0.02em' }}
           >
             Education
@@ -185,10 +185,10 @@ export default function AboutPage() {
           <div className="border border-ivory/[0.07] p-6 md:p-8">
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
               <div>
-                <h3 className="font-serif text-xl text-ivory font-normal mb-1">
+                <h3 className="font-serif text-xl text-ivory font-semibold tracking-tight mb-1">
                   {primaryDegree.institution}
                 </h3>
-                <p className="font-mono text-xs text-gold tracking-widest uppercase mb-3">
+                <p className="font-mono text-xs text-gold tracking-wide mb-3">
                   {primaryDegree.degree} · {primaryDegree.field}
                 </p>
                 <p className="font-sans text-sm text-muted">

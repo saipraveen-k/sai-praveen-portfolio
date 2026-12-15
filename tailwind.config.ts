@@ -10,26 +10,41 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: '#171918',
-        secondary: '#202320',
-        ivory: '#EAE6DC',
-        muted: '#A9A69C',
+        primary: '#090B12',
+        secondary: '#10131D',
+        ivory: '#ECEEF6',
+        muted: '#9097AD',
         gold: {
-          DEFAULT: '#C5A46E',
-          light: '#D4B896',
-          dark: '#A8864E',
+          DEFAULT: '#9C8CFF',
+          light: '#BFB4FF',
+          dark: '#7663F0',
         },
+        signal: '#4FD8F2',
       },
       fontFamily: {
-        serif: ['var(--font-playfair)', 'Georgia', 'serif'],
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-geist)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-geist)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'Consolas', 'monospace'],
       },
       animation: {
         'fade-in': 'fadeIn 0.6s ease-out forwards',
         'slide-up': 'slideUp 0.7s ease-out forwards',
+        marquee: 'marquee 40s linear infinite',
+        shimmer: 'shimmer 6s linear infinite',
+        'spin-slow': 'spinSlow 14s linear infinite',
       },
       keyframes: {
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '0% 50%' },
+          '100%': { backgroundPosition: '200% 50%' },
+        },
+        spinSlow: {
+          to: { transform: 'rotate(360deg)' },
+        },
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },

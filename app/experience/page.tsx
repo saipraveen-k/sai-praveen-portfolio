@@ -28,7 +28,7 @@ export default function ExperiencePage() {
         <div className="container-wide">
           <SectionLabel className="mb-10">Experience</SectionLabel>
           <h1
-            className="font-serif font-normal text-ivory leading-tight mb-5"
+            className="font-serif font-semibold text-ivory leading-tight mb-5"
             style={{
               fontSize: 'clamp(2.8rem, 5.5vw, 4.5rem)',
               letterSpacing: '-0.03em',
@@ -111,7 +111,7 @@ export default function ExperiencePage() {
                         <h2 className="font-serif text-2xl text-ivory font-normal mb-1 leading-tight">
                           {exp.role}
                         </h2>
-                        <p className="font-mono text-xs text-gold/70 tracking-widest uppercase mb-4">
+                        <p className="font-mono text-xs text-gold/70 tracking-wide mb-4">
                           {exp.organization}
                         </p>
                         <p className="font-sans text-sm text-muted leading-relaxed mb-5">
