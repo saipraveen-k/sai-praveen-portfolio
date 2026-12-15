@@ -4,7 +4,8 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, FileText } from 'lucide-react'
+import { profile } from '@/data/profile'
 
 const navLinks = [
   { label: 'Home', href: '/' },
@@ -97,6 +98,19 @@ export default function Navigation() {
             ))}
           </ul>
 
+          {/* Resume (desktop) */}
+          <a
+            href={profile.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden lg:inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold to-signal p-[1px] transition-shadow duration-300 hover:shadow-[0_0_24px_-4px_rgba(156,140,255,0.8)]"
+          >
+            <span className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-1.5 font-sans text-[0.8rem] text-ivory">
+              <FileText size={13} className="text-signal" />
+              Resume
+            </span>
+          </a>
+
           {/* Mobile menu toggle */}
           <button
             onClick={() => setMenuOpen((v) => !v)}
@@ -119,7 +133,7 @@ export default function Navigation() {
             transition={{ duration: 0.2 }}
             className="fixed inset-0 z-40 bg-primary flex flex-col pt-[72px]"
           >
-            <nav className="container-wide py-10 flex flex-col gap-1">
+            <nav className="container-wide w-full py-10 flex flex-col gap-1">
               {navLinks.map((link, i) => (
                 <motion.div
                   key={link.href}
@@ -141,6 +155,18 @@ export default function Navigation() {
                   </Link>
                 </motion.div>
               ))}
+              <motion.a
+                href={profile.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, x: -16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: navLinks.length * 0.05, duration: 0.2 }}
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold to-signal px-6 py-3.5 font-sans text-base font-medium text-primary"
+              >
+                <FileText size={16} />
+                View resume
+              </motion.a>
             </nav>
           </motion.div>
         )}

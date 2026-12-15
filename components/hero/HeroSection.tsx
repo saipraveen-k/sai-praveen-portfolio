@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
-import { Github, Linkedin, MapPin, ArrowRight, ExternalLink } from 'lucide-react'
+import { Github, Linkedin, MapPin, ArrowRight, ExternalLink, FileText } from 'lucide-react'
 import { profile } from '@/data/profile'
 import { projects } from '@/data/projects'
 import { achievements } from '@/data/achievements'
@@ -137,6 +137,20 @@ export default function HeroSection() {
                 >
                   Get in touch
                 </Link>
+              </Magnetic>
+              <Magnetic>
+                <a
+                  href={profile.resume}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2.5 rounded-full px-4 py-3.5 font-sans text-sm text-ivory/85 transition-colors duration-300 hover:text-ivory"
+                >
+                  <FileText size={15} className="text-signal transition-transform duration-300 group-hover:-translate-y-0.5" />
+                  <span className="relative">
+                    View resume
+                    <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-gradient-to-r from-gold to-signal transition-transform duration-300 group-hover:scale-x-100" />
+                  </span>
+                </a>
               </Magnetic>
             </motion.div>
 

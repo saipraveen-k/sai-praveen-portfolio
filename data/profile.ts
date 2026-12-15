@@ -14,5 +14,6 @@ export const profile = {
   github: 'https://github.com/saipraveen-k',
   linkedin: 'https://www.linkedin.com/in/sai-praveen-korubilli-88435a255/',
   unstop: 'https://unstop.com/u/saikor66754',
+  resume: '/Sai_Praveen_Korubilli_Resume.pdf',
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://saipraveen.dev',
 } as const
