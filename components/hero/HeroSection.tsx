@@ -84,6 +84,7 @@ export default function HeroSection() {
             >
               {headline.map((line, li) => (
                 <span key={li} className="block whitespace-nowrap">
+                  {li > 0 && ' '}
                   {line.map((word) => {
                     const i = wordIndex++
                     return (
@@ -96,6 +97,7 @@ export default function HeroSection() {
                         >
                           {word.text}
                         </motion.span>
+                        {' '}
                       </span>
                     )
                   })}
