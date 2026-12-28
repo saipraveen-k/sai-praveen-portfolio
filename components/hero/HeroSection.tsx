@@ -12,6 +12,7 @@ import { experiences } from '@/data/experience'
 import NeuralField from '@/components/fx/NeuralField'
 import Magnetic from '@/components/fx/Magnetic'
 import CountUp from '@/components/fx/CountUp'
+import ScrambleText from '@/components/fx/ScrambleText'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
@@ -20,6 +21,9 @@ const headline: { text: string; accent?: boolean }[][] = [
   [{ text: 'systems.' }, { text: 'Creating' }],
   [{ text: 'digital' }, { text: 'experiences.' }],
 ]
+
+// From the resume headline
+const roles = ['AI/ML Engineer', 'Full Stack Developer', 'Agentic AI builder', 'LLM systems', 'Hackathon team lead']
 
 const stats = [
   { value: projects.length, suffix: '+', label: 'Projects built' },
@@ -73,9 +77,7 @@ export default function HeroSection() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
               </span>
-              <span className="font-sans text-xs text-ivory/80">
-                {profile.title}
-              </span>
+              <ScrambleText words={roles} className="font-mono text-xs text-ivory/85 min-w-[11.5rem]" />
             </motion.div>
 
             <h1

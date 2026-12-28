@@ -4,6 +4,7 @@ import './globals.css'
 import Navigation from '@/components/layout/Navigation'
 import Footer from '@/components/layout/Footer'
 import Effects from '@/components/fx/Effects'
+import CommandPalette from '@/components/ui/CommandPalette'
 
 const geist = Geist({
   subsets: ['latin'],
@@ -86,6 +87,7 @@ export default function RootLayout({
     >
       <body className="bg-primary text-ivory antialiased min-h-screen">
         <Effects />
+        <CommandPalette />
         <Navigation />
         <main>{children}</main>
         <Footer />

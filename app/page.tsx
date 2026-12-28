@@ -6,6 +6,10 @@ import ExperienceSection from '@/components/experience/ExperienceSection'
 import AchievementsSection from '@/components/achievements/AchievementsSection'
 import EducationSection from '@/components/education/EducationSection'
 import ContactSection from '@/components/contact/ContactSection'
+import TerminalSection from '@/components/terminal/TerminalSection'
+import GitHubSection from '@/components/github/GitHubSection'
+
+export const revalidate = 3600
 
 export default function Home() {
   return (
@@ -14,8 +18,10 @@ export default function Home() {
       <AboutSection />
       <ProjectsSection />
       <SkillsSection />
+      <TerminalSection />
       <ExperienceSection />
       <AchievementsSection />
+      <GitHubSection />
       <EducationSection />
       <ContactSection />
     </>

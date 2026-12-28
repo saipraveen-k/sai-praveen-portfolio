@@ -47,7 +47,7 @@ export default function ExperienceSection() {
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
         >
           <div>
-            <SectionLabel index="05" className="mb-4">
+            <SectionLabel index="06" className="mb-4">
               Experience
             </SectionLabel>
             <h2

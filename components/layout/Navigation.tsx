@@ -4,7 +4,8 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, FileText } from 'lucide-react'
+import { Menu, X, FileText, Search } from 'lucide-react'
+import { openCommandPalette } from '@/components/ui/CommandPalette'
 import { profile } from '@/data/profile'
 
 const navLinks = [
@@ -98,6 +99,18 @@ export default function Navigation() {
             ))}
           </ul>
 
+          {/* Command palette trigger */}
+          <div className="flex items-center gap-2">
+            <button
+            type="button"
+            onClick={openCommandPalette}
+            aria-label="Search the site (Ctrl or Command + K)"
+            className="inline-flex items-center gap-2 rounded-full border border-ivory/[0.1] bg-secondary/60 px-3 py-1.5 font-sans text-[0.8rem] text-muted backdrop-blur-md transition-colors hover:border-gold/50 hover:text-ivory"
+          >
+            <Search size={13} />
+            <span className="hidden xl:inline">Search</span>
+            <kbd className="hidden sm:inline rounded border border-ivory/10 px-1 font-mono text-[0.65rem]">⌘K</kbd>
+          </button>
           {/* Resume (desktop) */}
           <a
             href={profile.resume}
@@ -120,6 +133,7 @@ export default function Navigation() {
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
+          </div>
         </nav>
       </header>
 

@@ -24,7 +24,7 @@ export default function EducationSection() {
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="mb-14"
         >
-          <SectionLabel index="07" className="mb-4">
+          <SectionLabel index="09" className="mb-4">
             Education
           </SectionLabel>
           <h2

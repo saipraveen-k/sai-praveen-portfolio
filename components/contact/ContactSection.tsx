@@ -56,7 +56,7 @@ export default function ContactSection() {
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="mb-14"
         >
-          <SectionLabel index="08" className="mb-4">
+          <SectionLabel index="10" className="mb-4">
             Contact
           </SectionLabel>
           <h2
