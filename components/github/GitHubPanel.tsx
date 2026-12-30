@@ -191,15 +191,15 @@ function GitHubView({ data }: { data: GitHubData }) {
                 role="img"
                 aria-label={`${totalCommits} commits over ${activeDays} active days in the last 13 weeks`}
               >
+                {/* Squares start at full size, so the chart reads correctly without JS; a wave runs through on scroll */}
                 {grid.map((c, i) => (
                   <motion.span
                     key={c.date}
                     title={c.future ? undefined : `${c.count} commit${c.count === 1 ? '' : 's'} on ${c.date}`}
-                    initial={{ opacity: 0, scale: 0.4 }}
-                    whileInView={{ opacity: c.future ? 0 : 1, scale: 1 }}
+                    whileInView={{ scale: [1, 0.4, 1] }}
                     viewport={{ once: true }}
-                    transition={{ delay: (Math.floor(i / 7) * 0.035) + (i % 7) * 0.01, duration: 0.3 }}
-                    className={`block aspect-square w-full rounded-[4px] ${shades[level(c.count)]}`}
+                    transition={{ delay: (Math.floor(i / 7) * 0.035) + (i % 7) * 0.01, duration: 0.5 }}
+                    className={`block aspect-square w-full rounded-[4px] ${c.future ? 'invisible' : shades[level(c.count)]}`}
                   />
                 ))}
               </div>
@@ -217,14 +217,10 @@ function GitHubView({ data }: { data: GitHubData }) {
               <div className="mt-6 pt-5 border-t border-ivory/[0.07]">
                 <h3 className="font-sans text-sm font-medium text-ivory mb-3">Languages across repos</h3>
                 <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-ivory/[0.05]">
-                  {data.languages.map((l, i) => (
-                    <motion.span
+                  {data.languages.map((l) => (
+                    <span
                       key={l.name}
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${l.share * 100}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.9, delay: 0.1 * i, ease: [0.16, 1, 0.3, 1] }}
-                      style={{ backgroundColor: colorFor(l.name) }}
+                      style={{ width: `${l.share * 100}%`, backgroundColor: colorFor(l.name) }}
                       className="h-full"
                     />
                   ))}

@@ -22,8 +22,8 @@ export default function SkillsSection() {
       <div className="container-wide">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          initial={{ y: 16 }}
+          animate={inView ? { y: 0 } : {}}
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
         >
@@ -76,8 +76,8 @@ export default function SkillsSection() {
           {skillCategories.map((category, catIdx) => (
             <motion.div
               key={category.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
+              initial={{ y: 20 }}
+              animate={inView ? { y: 0 } : {}}
               transition={{
                 duration: 0.55,
                 delay: 0.1 + catIdx * 0.07,
@@ -119,14 +119,9 @@ export default function SkillsSection() {
         </div>
 
         {/* Note */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="mt-8 font-mono text-2xs text-muted/40 tracking-wider"
-        >
+        <p className="mt-8 font-mono text-2xs text-muted/40 tracking-wider">
           Proficiency levels are self-reported based on practical project experience.
-        </motion.p>
+        </p>
       </div>
     </section>
   )
