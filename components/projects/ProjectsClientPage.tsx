@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import SectionLabel from '@/components/ui/SectionLabel'
 import ProjectCard from '@/components/projects/ProjectCard'
 import { projects, projectCategories, type ProjectCategory } from '@/data/projects'
@@ -69,14 +68,10 @@ export default function ProjectsClientPage() {
           {/* Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {filtered.map((project, i) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: i * 0.05, ease: 'easeOut' }}
-              >
+              // Plain CSS entrance, so the cards are readable before any script has loaded
+              <div key={project.id} className="animate-rise">
                 <ProjectCard project={project} index={i} />
-              </motion.div>
+              </div>
             ))}
             {filtered.length === 0 && (
               <div className="col-span-full py-20 text-center">
