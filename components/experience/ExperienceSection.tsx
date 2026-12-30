@@ -41,8 +41,8 @@ export default function ExperienceSection() {
       <div className="container-wide">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          initial={{ y: 16 }}
+          animate={inView ? { y: 0 } : {}}
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
         >
@@ -77,8 +77,8 @@ export default function ExperienceSection() {
               return (
                 <motion.div
                   key={exp.id}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
+                  initial={{ y: 16 }}
+                  animate={inView ? { y: 0 } : {}}
                   transition={{
                     duration: 0.55,
                     delay: 0.1 + i * 0.08,

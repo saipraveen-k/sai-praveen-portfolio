@@ -29,8 +29,8 @@ export default function ProjectsSection() {
       <div className="container-wide">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          initial={{ y: 16 }}
+          animate={inView ? { y: 0 } : {}}
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
         >
@@ -56,8 +56,8 @@ export default function ProjectsSection() {
 
         {/* Filter tabs */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          initial={{ y: 12 }}
+          animate={inView ? { y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
           className="flex flex-wrap gap-2 mb-10"
           role="group"
@@ -87,18 +87,13 @@ export default function ProjectsSection() {
         </motion.div>
 
         {/* Grid */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.4, delay: 0.2 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filtered.map((project, i) => (
             <motion.div
               key={project.id}
               layout
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
+              initial={{ y: 20 }}
+              animate={inView ? { y: 0 } : {}}
               transition={{
                 duration: 0.5,
                 delay: 0.2 + i * 0.08,
@@ -115,15 +110,10 @@ export default function ProjectsSection() {
               </p>
             </div>
           )}
-        </motion.div>
+        </div>
 
         {/* Footer note */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="mt-10 pt-6 border-t border-ivory/[0.07] flex items-center justify-between"
-        >
+        <div className="mt-10 pt-6 border-t border-ivory/[0.07] flex items-center justify-between">
           <span className="font-mono text-2xs text-muted/50 tracking-wider">
             Showing {filtered.length} of {projects.length} total projects
           </span>
@@ -134,7 +124,7 @@ export default function ProjectsSection() {
             View all
             <ArrowRight size={12} />
           </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

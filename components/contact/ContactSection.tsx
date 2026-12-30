@@ -1,7 +1,6 @@
 'use client'
 
-import { useState, useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useState } from 'react'
 import { Github, Linkedin, ExternalLink, Send, Mail, CheckCircle, AlertCircle } from 'lucide-react'
 import SectionLabel from '@/components/ui/SectionLabel'
 import { profile } from '@/data/profile'
@@ -9,20 +8,17 @@ import { profile } from '@/data/profile'
 type FormState = 'idle' | 'sending' | 'success' | 'error'
 
 export default function ContactSection() {
-  const ref = useRef<HTMLElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
   const [formState, setFormState] = useState<FormState>('idle')
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-  ) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
-  }
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!form.name || !form.email || !form.message) return
+    // Read the fields themselves, so text typed before scripts loaded is included
+    const data = new FormData(e.currentTarget)
+    const form = {
+      name: String(data.get('name') ?? ''),
+      email: String(data.get('email') ?? ''),
+      message: String(data.get('message') ?? ''),
+    }
 
     // Mailto fallback — opens user's email client with pre-filled fields
     const subject = encodeURIComponent(`Portfolio contact from ${form.name}`)
@@ -33,7 +29,6 @@ export default function ContactSection() {
     window.location.href = mailtoHref
 
     setFormState('success')
-    setForm({ name: '', email: '', message: '' })
   }
 
   const socialLinks = [
@@ -45,17 +40,11 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      ref={ref}
       className="relative section-padding border-t border-ivory/[0.07]"
     >
       <div className="container-wide">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="mb-14"
-        >
+        <div className="animate-rise mb-14">
           <SectionLabel index="10" className="mb-4">
             Contact
           </SectionLabel>
@@ -68,15 +57,11 @@ export default function ContactSection() {
           <p className="mt-4 font-sans text-base text-muted max-w-lg">
             Let&apos;s connect, collaborate, and build something meaningful.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-12 lg:gap-20">
           {/* Contact form */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
-          >
+          <div className="animate-rise">
             {formState === 'success' ? (
               <div className="border border-gold/20 p-8 flex flex-col items-center gap-4 text-center">
                 <CheckCircle size={28} className="text-gold" />
@@ -93,7 +78,15 @@ export default function ContactSection() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              // Before scripts load, the browser submits this itself: the mailto action opens the
+              // email app then too, instead of putting the message in the page address.
+              <form
+                onSubmit={handleSubmit}
+                action={`mailto:${profile.email}`}
+                method="post"
+                encType="text/plain"
+                className="space-y-5"
+              >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label
@@ -107,8 +100,6 @@ export default function ContactSection() {
                       name="name"
                       type="text"
                       required
-                      value={form.name}
-                      onChange={handleChange}
                       placeholder="Your name"
                       className="w-full bg-secondary border border-ivory/[0.1] px-4 py-3 font-sans text-sm text-ivory placeholder:text-muted/40 focus:outline-none focus:border-gold/40 transition-colors duration-200"
                     />
@@ -125,8 +116,6 @@ export default function ContactSection() {
                       name="email"
                       type="email"
                       required
-                      value={form.email}
-                      onChange={handleChange}
                       placeholder="your@email.com"
                       className="w-full bg-secondary border border-ivory/[0.1] px-4 py-3 font-sans text-sm text-ivory placeholder:text-muted/40 focus:outline-none focus:border-gold/40 transition-colors duration-200"
                     />
@@ -144,8 +133,6 @@ export default function ContactSection() {
                     name="message"
                     required
                     rows={6}
-                    value={form.message}
-                    onChange={handleChange}
                     placeholder="Tell me about your project or idea..."
                     className="w-full bg-secondary border border-ivory/[0.1] px-4 py-3 font-sans text-sm text-ivory placeholder:text-muted/40 focus:outline-none focus:border-gold/40 transition-colors duration-200 resize-none"
                   />
@@ -165,15 +152,10 @@ export default function ContactSection() {
                 </div>
               </form>
             )}
-          </motion.div>
+          </div>
 
           {/* Contact info */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
-            className="space-y-8"
-          >
+          <div className="animate-rise space-y-8">
             {/* Direct email */}
             <div>
               <p className="label-text mb-3">Direct Email</p>
@@ -219,7 +201,7 @@ export default function ContactSection() {
                 full-stack related.
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

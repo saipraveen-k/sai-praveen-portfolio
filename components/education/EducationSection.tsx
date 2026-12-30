@@ -19,8 +19,8 @@ export default function EducationSection() {
       <div className="container-wide">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          initial={{ y: 16 }}
+          animate={inView ? { y: 0 } : {}}
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="mb-14"
         >
@@ -37,8 +37,8 @@ export default function EducationSection() {
 
         {/* Main degree card */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          initial={{ y: 20 }}
+          animate={inView ? { y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
           className="border border-ivory/[0.07] p-7 md:p-10 mb-6"
         >
@@ -113,8 +113,8 @@ export default function EducationSection() {
             return (
               <motion.div
                 key={minor.id}
-                initial={{ opacity: 0, y: 16 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
+                initial={{ y: 16 }}
+                animate={inView ? { y: 0 } : {}}
                 transition={{
                   duration: 0.5,
                   delay: 0.25 + i * 0.08,
