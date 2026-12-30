@@ -32,6 +32,8 @@ const config: Config = {
         marquee: 'marquee 40s linear infinite',
         shimmer: 'shimmer 6s linear infinite',
         'spin-slow': 'spinSlow 14s linear infinite',
+        rise: 'rise 0.7s cubic-bezier(0.16, 1, 0.3, 1)',
+        reveal: 'reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards',
       },
       keyframes: {
         marquee: {
@@ -44,6 +46,13 @@ const config: Config = {
         },
         spinSlow: {
           to: { transform: 'rotate(360deg)' },
+        },
+        rise: {
+          from: { transform: 'translateY(16px)' },
+        },
+        reveal: {
+          from: { transform: 'scale(0.96)', clipPath: 'inset(100% 0% 0% 0% round 28px)' },
+          to: { clipPath: 'inset(0% 0% 0% 0% round 28px)' },
         },
         fadeIn: {
           '0%': { opacity: '0' },
