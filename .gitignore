@@ -6,3 +6,5 @@ out
 
 # Local AI assistant settings
 .claude/
+
+*.tsbuildinfo
