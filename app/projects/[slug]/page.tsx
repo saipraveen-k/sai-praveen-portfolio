@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { Github, ArrowLeft, ArrowUpRight, Lock, AlertTriangle } from 'lucide-react'
+import { Github, Globe, ArrowLeft, ArrowUpRight, Lock, AlertTriangle } from 'lucide-react'
 import { projects, getProjectBySlug } from '@/data/projects'
 import { CategoryBadge, StatusBadge } from '@/components/ui/Badge'
 import SectionLabel from '@/components/ui/SectionLabel'
@@ -86,6 +86,20 @@ export default async function ProjectDetailPage({ params }: Props) {
 
             {/* Actions */}
             <div className="flex flex-col gap-3">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-between gap-3 px-5 py-3.5 border border-ivory bg-ivory text-primary font-mono text-xs tracking-wide hover:bg-gold hover:border-gold transition-colors duration-200"
+                >
+                  <span className="flex items-center gap-2">
+                    <Globe size={14} />
+                    Open the live site
+                  </span>
+                  <ArrowUpRight size={12} />
+                </a>
+              )}
               {project.githubUrl && !project.isPrivate && (
                 <a
                   href={project.githubUrl}
