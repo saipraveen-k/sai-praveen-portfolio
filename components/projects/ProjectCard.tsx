@@ -2,7 +2,7 @@
 
 import { useRef } from 'react'
 import Link from 'next/link'
-import { Github, ArrowUpRight, Lock } from 'lucide-react'
+import { Github, Globe, ArrowUpRight, Lock } from 'lucide-react'
 import { type Project } from '@/data/projects'
 import { CategoryBadge, StatusBadge } from '@/components/ui/Badge'
 import ProjectDemo from '@/components/projects/ProjectDemo'
@@ -140,17 +140,31 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             <ArrowUpRight size={12} />
           </Link>
 
-          {project.githubUrl && !project.isPrivate && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted hover:text-ivory transition-colors duration-200"
-              aria-label={`${project.title} on GitHub`}
-            >
-              <Github size={16} />
-            </a>
-          )}
+          <div className="flex items-center gap-4">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-mono text-2xs text-ivory tracking-wide hover:text-gold transition-colors duration-200"
+                aria-label={`Open the live ${project.title} site`}
+              >
+                <Globe size={14} />
+                Live site
+              </a>
+            )}
+            {project.githubUrl && !project.isPrivate && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-muted hover:text-ivory transition-colors duration-200"
+                aria-label={`${project.title} on GitHub`}
+              >
+                <Github size={16} />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </article>
