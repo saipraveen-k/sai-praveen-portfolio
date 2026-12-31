@@ -62,7 +62,7 @@ export const projects: Project[] = [
     ],
     githubUrl: 'https://github.com/saipraveen-k/medinsight-ai',
     liveUrl: 'https://medinsight-ai.vercel.app',
-    year: 2024,
+    year: 2026,
     featured: true,
     status: 'prototype',
     disclaimer:
